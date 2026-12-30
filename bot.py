@@ -29,22 +29,6 @@ STATE_FILE = "state.json"
 
 
 
-def test_telegram():
-
-    message = (
-        "🟢 TEST GOLD BOT\n\n"
-        "✅ Connexion GitHub réussie\n"
-        "✅ Connexion Telegram réussie\n"
-        "🥇 GOLD XAUUSD\n"
-        "⏱ Surveillance prévue : 5 minutes\n\n"
-        "Ton bot est prêt pour les prochains tests !"
-    )
-
-    send_telegram(message)
-    print("Notification Telegram envoyée !")
-
-
-
 def send_telegram(message):
     token = os.environ["TELEGRAM_TOKEN"]
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
@@ -257,6 +241,15 @@ def main():
 
     print("Demarrage du Gold Bot")
 
+    # Message de lancement : seulement avec "Run workflow",
+    # pour ne pas remplir le canal toutes les 5 minutes
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        send_telegram(
+            "\U0001F7E2 GOLD BOT LANCE\n\n"
+            "Instrument : GC=F (Gold Futures)\n"
+            "Analyse M1, passage prevu toutes les 5 minutes."
+        )
+
     df = get_market_data()
 
     # Marche ferme ou flux en retard : sortir sans erreur
@@ -284,7 +277,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-if __name__ == "__main__":
-    test_telegram()
