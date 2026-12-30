@@ -4,6 +4,8 @@ import requests
 import yfinance as yf
 import pandas as pd
 
+
+
 # =====================================
 # CONFIGURATION
 # =====================================
@@ -24,6 +26,24 @@ STATE_FILE = "state.json"
 # =====================================
 # TELEGRAM
 # =====================================
+
+
+
+def test_telegram():
+
+    message = (
+        "🟢 TEST GOLD BOT\n\n"
+        "✅ Connexion GitHub réussie\n"
+        "✅ Connexion Telegram réussie\n"
+        "🥇 GOLD XAUUSD\n"
+        "⏱ Surveillance prévue : 5 minutes\n\n"
+        "Ton bot est prêt pour les prochains tests !"
+    )
+
+    send_telegram(message)
+    print("Notification Telegram envoyée !")
+
+
 
 def send_telegram(message):
     token = os.environ["TELEGRAM_TOKEN"]
@@ -264,3 +284,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+if __name__ == "__main__":
+    test_telegram()
