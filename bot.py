@@ -45,21 +45,27 @@ def test_telegram():
 
 
 
+
 def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     response = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={"chat_id": chat_id, "text": message},
+        url,
+        json={
+            "chat_id": CHAT_ID,
+            "text": message
+        },
         timeout=20
     )
 
-    # Ne pas afficher l'URL en cas d'erreur : elle contient le token
-    if not response.ok:
-        raise RuntimeError(
-            f"Telegram a refuse le message ({response.status_code}) : {response.text}"
-        )
+    print("STATUT TELEGRAM :", response.status_code)
+    print("REPONSE TELEGRAM :", response.text)
+
+    response.raise_for_status()
+
+    return response.json()
+
 
 
 # =====================================
